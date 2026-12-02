@@ -104,6 +104,24 @@ Add to your MCP configuration:
 }
 ```
 
+## Remote server on Cloudflare Workers (Claude custom connector)
+
+`worker/` is a JavaScript port of `server.py` that runs as a remote MCP server (Streamable HTTP,
+stateless JSON) on Cloudflare Workers, so it can be added in Claude under Settings > Connectors >
+Add custom connector. Tools: `search_photos`, `get_random_photos`, `get_photo`, `track_download`.
+
+```bash
+cd worker
+npx wrangler deploy
+npx wrangler secret put UNSPLASH_ACCESS_KEY   # Access Key from https://unsplash.com/oauth/applications
+npx wrangler secret put MCP_TOKEN             # long random string
+```
+
+Connector URL: `https://unsplash-mcp.<your-subdomain>.workers.dev/mcp/<MCP_TOKEN>`. Anyone with the
+URL can use your Unsplash quota, so keep it private and rotate `MCP_TOKEN` if it leaks.
+`content_filter` defaults to `high` in the Worker. `UTM_SOURCE` (in `wrangler.toml`) should be your
+Unsplash application name, as the API guidelines ask for referral links.
+
 ## Tools
 
 ### `search_photos`
