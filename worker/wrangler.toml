@@ -1,0 +1,11 @@
+name = "unsplash-mcp"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[vars]
+UTM_SOURCE = "whisperbill"
+
+# Secrets (set with `wrangler secret put` or in the Cloudflare dashboard, never here):
+#   UNSPLASH_ACCESS_KEY
+#   MCP_TOKEN
